@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GCenter — Board Game Hub</title>
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-hover: #FFFFFF;
+      --border: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(24, 24, 27, 0.16);
+      --ink: #18181B;
+      --muted: #5C5B57;
+      --accent: #2563EB;
+      --radius: 20px;
+      --radius-sm: 14px;
+      --shadow: 0 8px 24px rgba(24, 24, 27, 0.06), 0 2px 6px rgba(24, 24, 27, 0.03);
+      --shadow-hover: 0 20px 40px rgba(24, 24, 27, 0.12), 0 4px 12px rgba(24, 24, 27, 0.06);
+      --font: "Noto Sans Thai", "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 12% 8%, rgba(37, 99, 235, 0.09) 0px, transparent 48%),
+        radial-gradient(at 88% 14%, rgba(236, 72, 153, 0.08) 0px, transparent 44%),
+        radial-gradient(at 50% 92%, rgba(245, 158, 11, 0.08) 0px, transparent 52%),
+        radial-gradient(rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    /* Header */
+    .app-header {
+      background: rgba(250, 248, 243, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #18181B 0%, #3F3F46 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(24, 24, 27, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Main Content */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 34px 22px 56px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .game-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 102px;
+      padding: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      touch-action: manipulation;
+      animation: cardEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--accent));
+      opacity: 0.72;
+      transition: opacity 0.22s ease, height 0.22s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .game-card:hover::before {
+      opacity: 1;
+      height: 5px;
+    }
+
+    .game-card:active {
+      transform: translateY(-1px) scale(0.985);
+    }
+
+    .game-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .game-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(24, 24, 27, 0.08);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(24, 24, 27, 0.06);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .game-card:hover .game-icon {
+      transform: scale(1.07) rotate(-3deg);
+    }
+
+    .game-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .game-name {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .game-action {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.04);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .game-card:hover .game-action {
+      color: #FFFFFF;
+      background: var(--card-accent, var(--accent));
+      transform: translateX(2px);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🎮</div>
+        <div>
+          <h1 class="brand-title">Boardgame Hub</h1>
+          <span class="brand-sub">Choose your game</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="games-grid" id="gamesGrid"></div>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const GAMES = [
+        {
+          name: 'Wherewolf',
+          icon: '🐺',
+          bg: '#FEE2E2',
+          url: 'https://poomravint.github.io/Werewolf-Game/'
+        },
+        {
+          name: 'SheepSheepGoat',
+          icon: '🐑',
+          bg: '#DCFCE7',
+          url: 'https://poomravint.github.io/SheepSheepGoat-game/'
+        },
+        {
+          name: 'Deadlast',
+          icon: '💀',
+          bg: '#F3F4F6',
+          url: 'https://poomravint.github.io/Deadlast-Boardgame/'
+        },
+        {
+          name: 'Incane Gold',
+          icon: '💎',
+          bg: '#FEF3C7',
+          url: 'https://poomravint.github.io/Incane-Gold/'
+        },
+        {
+          name: 'Vavereng',
+          icon: '📡',
+          bg: '#E0F2FE',
+          url: 'https://poomravint.github.io/Vavereng/'
+        },
+        {
+          name: 'Whatcolors',
+          icon: '🎨',
+          bg: '#FCE7F3',
+          url: 'https://poomravint.github.io/WhatColors/'
+        },
+        {
+          name: 'Next card',
+          icon: '🃏',
+          bg: '#EDE9FE',
+          url: 'https://poomravint.github.io/NextCard/'
+        },
+        {
+          name: 'Drop A Name',
+          icon: '🎲',
+          bg: '#DBEAFE',
+          url: 'https://poomravint.github.io/DropAName/'
+        }
+      ];
+
+      const ACCENTS = ['#E11D48', '#16A34A', '#4B5563', '#D97706', '#0284C7', '#DB2777', '#7C3AED', '#2563EB'];
+      const grid = document.getElementById('gamesGrid');
+
+      GAMES.forEach((game, idx) => {
+        const card = document.createElement('a');
+        card.className = 'game-card';
+        card.style.setProperty('--card-accent', ACCENTS[idx % ACCENTS.length]);
+        card.style.animationDelay = `${idx * 45}ms`;
+        card.href = game.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', `เปิดเกม ${game.name}`);
+
+        const iconBox = document.createElement('div');
+        iconBox.className = 'game-icon';
+        iconBox.style.backgroundColor = game.bg;
+        iconBox.setAttribute('aria-hidden', 'true');
+        iconBox.textContent = game.icon;
+
+        const info = document.createElement('div');
+        info.className = 'game-info';
+
+        const title = document.createElement('h2');
+        title.className = 'game-name';
+        title.textContent = game.name;
+
+        const action = document.createElement('span');
+        action.className = 'game-action';
+        action.textContent = 'Enter →';
+
+        info.appendChild(title);
+        info.appendChild(action);
+        card.appendChild(iconBox);
+        card.appendChild(info);
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>
